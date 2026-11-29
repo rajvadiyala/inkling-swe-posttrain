@@ -54,11 +54,12 @@ Trained with 4-bit QLoRA (`r=16`, `lora_alpha=32`, 405.1M trainable parameters =
 Key takeaways:
 - Textbook monotonic unseen-repo convergence across full Epoch 1: assistant-only `val_loss` dropped **`0.4311 → 0.3345` min / `0.3350` final (~`-22.3%` vs. base)**, stabilizing cleanly around Step 280–326 with **zero overfitting** and **zero catastrophic forgetting** (`100.0%` clean on base-intelligence canaries at every checkpoint).
 
-### Phase 3 — Apples-to-Apples Blackwell vLLM Benchmark Suite (`1× RTX PRO 6000 96GB`, `temp=0.0`)
+### Phase 3 — Apples-to-Apples vLLM Benchmark Suite (Blackwell RTX PRO 6000 & H200, `temp=0.0`)
 Merged `final_lora` → OCP MXFP8 (`quantize_inkling_mxfp8.py`, ~25 s, `rel_rmse ~ 0.015`) and evaluated Base vs. Epoch-1 head-to-head on vLLM nightly (`--language-model-only --enable-auto-tool-choice --tool-call-parser inkling --reasoning-parser inkling`):
 
 | Benchmark / Metric | Base (`Inkling-2-Mini`) | Epoch-1 (`MXFP8`) | Delta (Δ) |
 |---|---:|---:|---:|
+| **SWE-bench Verified — 50 Unseen Public Issues** *(official Docker `swebench` blind unit tests, `mini-swe-agent`, `max_tokens=4096`)* | `34.00%` (17/50) | **`46.00%`** (23/50) | **`+12.00 pts` (`+35.3%` relative!)** |
 | **Unseen-Repo Agent Probes — Next-Tool Top-1 (30 probes)** | `36.67%` (11/30) | **`53.33%`** (16/30) | **`+16.66 pts`** *(8 wins vs. 3 regressions)* |
 | **BFCL — `parallel` Multi-Tool Calls (75 tasks)** | `84.00%` | **`88.00%`** | **`+4.00 pts`** |
 | **BFCL — Invalid JSON Arg Errors (300 tasks)** | `2` | **`0`** | **`-2` (100% valid JSON!)** |
